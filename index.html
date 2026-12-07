@@ -65,12 +65,8 @@
     cursor: pointer;
     transition: opacity .8s ease;
   }
-  .cinema-intro.finish {
-    opacity: 0;
-    pointer-events: none;
-  }
+  .cinema-intro.finish { opacity: 0; pointer-events: none; }
 
-  /* projector light cone */
   .intro-beam {
     position: absolute;
     top: -14%;
@@ -99,42 +95,26 @@
     51%      { opacity: .97; }
   }
 
-  /* curtains */
   .curtain {
     position: absolute;
-    top: 0;
-    bottom: 0;
+    top: 0; bottom: 0;
     width: 51%;
     z-index: 3;
     background:
       repeating-linear-gradient(90deg,
-        rgba(0,0,0,.46) 0px,
-        rgba(0,0,0,.10) 12px,
-        rgba(255,255,255,.055) 26px,
-        rgba(0,0,0,.10) 40px,
+        rgba(0,0,0,.46) 0px, rgba(0,0,0,.10) 12px,
+        rgba(255,255,255,.055) 26px, rgba(0,0,0,.10) 40px,
         rgba(0,0,0,.46) 52px),
       linear-gradient(180deg, #5d1414 0%, #3c0a0a 52%, #1b0404 100%);
     box-shadow: inset 0 0 110px rgba(0,0,0,.85);
     transition: transform 1.05s cubic-bezier(.62,.04,.22,1);
     will-change: transform;
   }
-  .curtain::after {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 26px;
-    background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0));
-    pointer-events: none;
-  }
   .curtain-l { left: 0; }
-  .curtain-l::after { right: -24px; transform: scaleX(-1); }
   .curtain-r { right: 0; }
-  .curtain-r::after { left: -24px; }
-
   .cinema-intro.open .curtain-l { transform: translateX(-101%); }
   .cinema-intro.open .curtain-r { transform: translateX(101%); }
 
-  /* stage: countdown + title */
   .intro-stage {
     position: relative;
     z-index: 2;
@@ -145,7 +125,6 @@
     padding: 24px;
   }
 
-  /* countdown leader */
   .countdown {
     position: absolute;
     width: min(56vw, 300px);
@@ -156,14 +135,8 @@
     transform: scale(.86);
     transition: opacity .45s ease, transform .5s cubic-bezier(.2,.8,.3,1.25);
   }
-  .cinema-intro.count .countdown {
-    opacity: 1;
-    transform: scale(1);
-  }
-  .cinema-intro.title .countdown {
-    opacity: 0;
-    transform: scale(1.14);
-  }
+  .cinema-intro.count .countdown { opacity: 1; transform: scale(1); }
+  .cinema-intro.title .countdown { opacity: 0; transform: scale(1.14); }
 
   .cd-ring {
     position: absolute;
@@ -173,11 +146,7 @@
     box-shadow: 0 0 34px rgba(255,255,255,.12),
                 inset 0 0 34px rgba(255,255,255,.06);
   }
-
-  .cd-h, .cd-v {
-    position: absolute;
-    background: rgba(255,255,255,.32);
-  }
+  .cd-h, .cd-v { position: absolute; background: rgba(255,255,255,.32); }
   .cd-h { left: 0; right: 0; top: 50%; height: 1px; }
   .cd-v { top: 0; bottom: 0; left: 50%; width: 1px; }
 
@@ -186,10 +155,8 @@
     inset: 0;
     border-radius: 50%;
     background: conic-gradient(from 0deg,
-      rgba(255,212,0,.55) 0deg,
-      rgba(255,212,0,.14) 58deg,
-      rgba(255,212,0,0) 92deg,
-      rgba(255,212,0,0) 360deg);
+      rgba(255,212,0,.55) 0deg, rgba(255,212,0,.14) 58deg,
+      rgba(255,212,0,0) 92deg, rgba(255,212,0,0) 360deg);
     -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 60%, transparent 61%);
     mask: radial-gradient(circle at 50% 50%, #000 0 60%, transparent 61%);
     animation: cdSweep .75s linear infinite;
@@ -208,7 +175,6 @@
     text-shadow: 0 0 46px rgba(255,212,0,.55), 0 10px 34px rgba(0,0,0,.85);
   }
 
-  /* title card */
   .intro-title {
     position: absolute;
     width: 100%;
@@ -219,10 +185,7 @@
     transform: translateY(20px);
     transition: opacity .75s ease, transform .75s cubic-bezier(.2,.8,.3,1);
   }
-  .cinema-intro.title .intro-title {
-    opacity: 1;
-    transform: none;
-  }
+  .cinema-intro.title .intro-title { opacity: 1; transform: none; }
 
   .intro-eyebrow {
     margin: 0 0 16px;
@@ -233,7 +196,6 @@
     color: rgba(255,212,0,.88);
     text-indent: .34em;
   }
-
   .intro-title h1 {
     margin: 0 0 14px;
     font-size: clamp(30px, 6.8vw, 64px);
@@ -244,7 +206,6 @@
     text-shadow: 0 10px 48px rgba(0,0,0,.9), 0 0 64px rgba(255,212,0,.22);
   }
   .intro-title h1 em { font-style: normal; color: var(--yellow); }
-
   .intro-sub {
     margin: 0;
     font-size: clamp(10.5px, 2vw, 13.5px);
@@ -254,7 +215,6 @@
     color: rgba(246,243,230,.62);
   }
 
-  /* film grain over everything */
   .intro-grain {
     position: absolute;
     inset: -25%;
@@ -268,7 +228,6 @@
     animation: grainShift .48s steps(3) infinite;
   }
   .cinema-intro.lights .intro-grain { opacity: .2; }
-
   @keyframes grainShift {
     0%   { transform: translate(0, 0); }
     33%  { transform: translate(-7px, 5px); }
@@ -308,7 +267,6 @@
     background: #07070a;
     pointer-events: none;
   }
-
   .bg-slide {
     position: absolute;
     inset: 0;
@@ -608,7 +566,6 @@
     flex-wrap: wrap;
     justify-content: flex-end;
   }
-
   .dot {
     width: 24px;
     height: 24px;
@@ -705,7 +662,6 @@
     gap: clamp(11px, 2vw, 18px);
   }
 
-  /* two A4 posters, centred side by side */
   .movie-grid.poster-grid {
     display: flex;
     flex-wrap: wrap;
@@ -726,7 +682,7 @@
     flex-direction: column;
     width: 100%;
     max-width: 320px;
-    aspect-ratio: 210 / 297;          /* true A4 proportion */
+    aspect-ratio: 210 / 297;
     padding: 0;
     overflow: hidden;
     border-radius: 14px;
@@ -739,15 +695,8 @@
     box-shadow: 0 22px 44px -28px rgba(0,0,0,.95);
     transition: transform .22s ease, border-color .22s, box-shadow .22s;
   }
-  .poster-a4:focus-visible {
-    outline: 2px solid var(--yellow);
-    outline-offset: 3px;
-  }
-  .poster-a4:disabled {
-    cursor: not-allowed;
-    opacity: .55;
-    filter: grayscale(.6);
-  }
+  .poster-a4:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+  .poster-a4:disabled { cursor: not-allowed; opacity: .55; filter: grayscale(.6); }
 
   .a4-head {
     flex: 0 0 auto;
@@ -766,12 +715,7 @@
   .a4-club { color: var(--yellow); white-space: nowrap; }
   .a4-date { color: var(--dim); white-space: nowrap; }
 
-  .a4-films {
-    flex: 1 1 auto;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
+  .a4-films { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 
   .a4-pane {
     position: relative;
@@ -789,12 +733,7 @@
   }
   .a4-pane:last-child { border-bottom: 0; }
 
-  .a4-pane-info {
-    position: relative;
-    z-index: 2;
-    min-width: 0;
-    padding-right: 34px;
-  }
+  .a4-pane-info { position: relative; z-index: 2; min-width: 0; padding-right: 34px; }
 
   .a4-pane-info h4 {
     margin: 0 0 3px;
@@ -808,7 +747,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
   .a4-pane-info p {
     margin: 0 0 5px;
     font-size: clamp(7.5px, 2.1vw, 9px);
@@ -820,7 +758,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-
   .a4-left {
     display: inline-block;
     font-size: clamp(7.5px, 2.1vw, 9px);
@@ -841,7 +778,6 @@
     opacity: .5;
     filter: drop-shadow(0 8px 16px rgba(0,0,0,.7));
   }
-
   .a4-rating {
     position: absolute;
     top: 7px;
@@ -856,7 +792,6 @@
     font-weight: 900;
     letter-spacing: .07em;
   }
-
   .a4-pane.is-out .a4-pane-info h4 { color: rgba(255,255,255,.5); }
   .a4-pane.is-out .a4-emoji { opacity: .2; }
 
@@ -911,7 +846,6 @@
                   0 0 0 1px rgba(255,212,0,.35);
     }
     .movie-card:hover:not(:disabled) .cta { color: var(--yellow); }
-    .pay-option:hover { border-color: var(--yellow); background: #1d1b11; transform: translateY(-2px); }
     .pick:hover:not(:disabled) { border-color: var(--yellow); background: #1d1b11; transform: translateY(-2px); }
     .chip:hover { border-color: var(--border-2); color: var(--text); }
     .tier:hover { border-color: var(--border-2); background: #1c1a12; }
@@ -952,7 +886,6 @@
     font-weight: 900;
     letter-spacing: .08em;
   }
-
   .soldout-badge {
     position: absolute;
     top: 8px;
@@ -986,12 +919,7 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .card-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .seats {
     font-size: clamp(9.5px, 2.6vw, 10.5px);
     font-weight: 800;
@@ -1341,7 +1269,7 @@
   }
   .btn.ghost:hover { color: var(--yellow); border-color: var(--border-2); }
 
-  /* --- step 2 --- */
+  /* --- step 2: pay at the counter --- */
 
   .step-title {
     margin: 0 0 6px;
@@ -1357,123 +1285,67 @@
   }
   .step-sub b { color: var(--yellow); font-weight: 900; }
 
-  .pay-option {
+  .pay-panel {
     display: flex;
     align-items: center;
     gap: 13px;
     width: 100%;
-    padding: 15px;
-    margin-bottom: 11px;
+    padding: 16px;
+    margin-bottom: 16px;
     border-radius: 14px;
-    border: 1px solid var(--border);
-    background: #16150e;
-    color: var(--text);
-    text-align: left;
-    font: inherit;
-    cursor: pointer;
-    transition: border-color .2s, background .2s, transform .15s;
+    border: 1px solid rgba(255,212,0,.35);
+    background: linear-gradient(180deg, #211d0c, #17150d);
+    box-shadow: 0 0 0 1px rgba(255,212,0,.12),
+                inset 0 1px 0 rgba(255,212,0,.12);
   }
   .pay-icon {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     flex: 0 0 auto;
     display: grid;
     place-items: center;
-    font-size: 20px;
+    font-size: 21px;
     border-radius: 12px;
-    background: linear-gradient(160deg, #2b2717, #1a1810);
-    box-shadow: inset 0 0 0 1px rgba(255,212,0,.16);
+    background: linear-gradient(160deg, #2f2a14, #1a1810);
+    box-shadow: inset 0 0 0 1px rgba(255,212,0,.22);
   }
   .pay-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-  .pay-text b { font-size: 14px; font-weight: 800; }
-  .pay-text small { font-size: 11px; color: var(--dim); line-height: 1.4; }
-  .pay-arrow { color: var(--yellow); font-size: 17px; flex: 0 0 auto; }
+  .pay-text b { font-size: 14.5px; font-weight: 800; }
+  .pay-text small { font-size: 11.5px; color: var(--dim); line-height: 1.45; }
 
-  /* --- step 3 --- */
-
-  .success { text-align: center; padding: 4px 0 0; }
-  .check {
-    width: 60px;
-    height: 60px;
-    margin: 0 auto 15px;
+  .counter-steps {
+    margin: 0 0 20px;
+    padding: 0 0 0 4px;
+    list-style: none;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .counter-steps li {
+    counter-increment: step;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .counter-steps li::before {
+    content: counter(step);
+    flex: 0 0 auto;
+    width: 21px;
+    height: 21px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: 26px;
-    color: #12110b;
-    background: linear-gradient(160deg, var(--yellow-3), var(--yellow-2));
-    box-shadow: 0 16px 36px -12px rgba(255,212,0,.95);
-    animation: popCheck .45s cubic-bezier(.2,.9,.3,1.5);
-  }
-  @keyframes popCheck {
-    from { transform: scale(.4); opacity: 0; }
-    to   { transform: scale(1); opacity: 1; }
-  }
-  .success h2 {
-    margin: 0 0 6px;
-    font-size: clamp(18px, 4.8vw, 21px);
+    background: rgba(255,212,0,.14);
+    border: 1px solid rgba(255,212,0,.4);
+    color: var(--yellow);
+    font-size: 10.5px;
     font-weight: 900;
-    letter-spacing: -.02em;
   }
-
-  .receipt {
-    margin: 20px 0 14px;
-    padding: 14px;
-    border-radius: 14px;
-    background: #0e0e08;
-    border: 1px solid var(--border);
-    text-align: left;
-  }
-  .r-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 6px 0;
-    font-size: 12px;
-    color: var(--dim);
-  }
-  .r-row b {
-    color: #e6e1d0;
-    font-weight: 800;
-    text-align: right;
-    word-break: break-word;
-  }
-  .r-row.hr {
-    border-top: 1px dashed var(--border-2);
-    margin-top: 7px;
-    padding-top: 11px;
-  }
-  .r-row.hr b { color: var(--yellow); font-size: 15px; }
-
-  .shot-note {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin: 0 0 14px;
-    padding: 12px 13px;
-    border-radius: 12px;
-    background: rgba(255,212,0,.08);
-    border: 1px dashed rgba(255,212,0,.5);
-    color: var(--muted);
-    font-size: 11.5px;
-    line-height: 1.55;
-    text-align: left;
-  }
-  .shot-note b { color: var(--yellow); }
-  .shot-icon { font-size: 16px; line-height: 1.2; flex: 0 0 auto; }
-
-  .processing { text-align: center; padding: 30px 0 26px; }
-  .spinner {
-    width: 44px;
-    height: 44px;
-    margin: 0 auto 18px;
-    border-radius: 50%;
-    border: 3px solid #2a2716;
-    border-top-color: var(--yellow);
-    animation: spin .8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .processing p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .counter-steps li b { color: var(--text); font-weight: 800; }
 
   /* ================= PRINTER STAGE ================= */
 
@@ -1818,6 +1690,103 @@
   }
   .stage-hint b { color: var(--yellow); }
 
+  /* ================= SCREENSHOT NOTICE ================= */
+
+  .shot-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(3,3,2,.80);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    animation: fadeIn .28s ease;
+  }
+
+  .notice-card {
+    width: min(410px, 100%);
+    margin: auto;
+    padding: 28px 24px 22px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #1f1c11, #131209);
+    border: 1px solid rgba(255,212,0,.42);
+    box-shadow: 0 44px 96px -32px rgba(0,0,0,.98),
+                0 0 0 1px rgba(255,212,0,.10),
+                inset 0 1px 0 rgba(255,212,0,.16);
+    animation: popIn .34s cubic-bezier(.2,.9,.3,1.2);
+  }
+
+  .notice-cam {
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    background: linear-gradient(160deg, var(--yellow-3), var(--yellow-2));
+    box-shadow: 0 16px 36px -12px rgba(255,212,0,.95),
+                0 0 0 7px rgba(255,212,0,.10);
+    animation: camPulse 2.1s ease-in-out infinite;
+  }
+  @keyframes camPulse {
+    0%, 100% { box-shadow: 0 16px 36px -12px rgba(255,212,0,.95), 0 0 0 7px rgba(255,212,0,.10); }
+    50%      { box-shadow: 0 16px 36px -12px rgba(255,212,0,.95), 0 0 0 13px rgba(255,212,0,.05); }
+  }
+
+  .notice-card h2 {
+    margin: 0 0 9px;
+    font-size: clamp(19px, 5vw, 22px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+  }
+  .notice-card > p {
+    margin: 0 0 17px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .notice-card > p b { color: var(--yellow); font-weight: 800; }
+
+  .notice-recap {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-bottom: 19px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: #0d0c07;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .notice-recap .nr {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+  .notice-recap .nr b {
+    color: #e6e1d0;
+    font-weight: 800;
+    text-align: right;
+  }
+  .notice-recap .nr .nr-code {
+    background: var(--yellow);
+    color: #131208;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: .1em;
+    font-size: 11px;
+  }
+
   /* ================= RESPONSIVE ================= */
 
   @media (max-width: 760px) {
@@ -1840,11 +1809,10 @@
     .day-meta { white-space: normal; }
     .modal { padding: 22px 16px 18px; border-radius: 18px; }
     .m-summary { padding-right: 34px; }
-    .receipt { padding: 12px; }
-    .r-row { font-size: 11.5px; }
 
     .movie-grid.poster-grid .poster-a4 { max-width: 300px; }
     .countdown { width: min(72vw, 260px); }
+    .notice-card { padding: 24px 18px 18px; }
   }
 
   @media (max-width: 380px) {
@@ -1859,11 +1827,11 @@
 
   @media (prefers-reduced-motion: reduce) {
     .printer.printing { animation: none; }
-    .movie-card, .pay-option, .btn, .tier, .bg-slide, .bg-art,
+    .movie-card, .btn, .tier, .bg-slide, .bg-art,
     .poster-a4, .pick, .curtain, .countdown, .intro-title { transition: none; }
     .bg-art { transform: none !important; }
     .hero-copy > *, .hero-bar { animation: none; }
-    .live-dot, .intro-beam, .intro-grain, .cd-sweep { animation: none; }
+    .live-dot, .intro-beam, .intro-grain, .cd-sweep, .notice-cam { animation: none; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -1927,7 +1895,7 @@
       <p>
         Two days of films on the big screen. Grab a seat for <b>₱30</b>, or make it a night
         with snacks and water for <b>₱40</b>. Every screening is capped at <b>30 tickets</b> —
-        book early, bring your friends, and pay online or at the booth.
+        book early, bring your friends, and <b>pay at the counter</b>.
         <br><br>
         <b>Dec 10 runs double features:</b> each A4 poster holds two films — tap it to choose yours.
       </p>
@@ -2040,57 +2008,31 @@
         <b id="totalVal">₱30</b>
       </div>
 
-      <button class="btn primary" id="toPayment">Continue to payment</button>
+      <button class="btn primary" id="toPayment">Continue</button>
       <button class="btn ghost" id="changeMovie" hidden>← Choose a different movie</button>
     </section>
 
-    <!-- STEP 2: payment method -->
+    <!-- STEP 2: pay at the counter -->
     <section class="step" data-step="2">
-      <h2 class="step-title">How would you like to pay?</h2>
-      <p class="step-sub">Total due: <b id="payTotal">₱30</b></p>
+      <h2 class="step-title">Pay at the counter</h2>
+      <p class="step-sub">Amount to pay at the booth: <b id="payTotal">₱30</b></p>
 
-      <button class="pay-option" data-pay="online">
-        <span class="pay-icon">💳</span>
+      <div class="pay-panel">
+        <span class="pay-icon">🏛️</span>
         <span class="pay-text">
-          <b>Pay online</b>
-          <small>Instant confirmation · no queue</small>
+          <b>Pay in person at the Multimedia Club booth</b>
+          <small>No online payment — settle the total when you arrive.</small>
         </span>
-        <span class="pay-arrow">→</span>
-      </button>
+      </div>
 
-      <button class="pay-option" data-pay="person">
-        <span class="pay-icon">🎟️</span>
-        <span class="pay-text">
-          <b>Pay in person</b>
-          <small>Prints a QR ticket for the booth</small>
-        </span>
-        <span class="pay-arrow">→</span>
-      </button>
+      <ol class="counter-steps">
+        <li><span><b>Print</b> your QR ticket now.</span></li>
+        <li><span><b>Screenshot</b> the QR code when the notice appears.</span></li>
+        <li><span><b>Show it at the counter</b> and pay <b id="payTotal2">₱30</b>.</span></li>
+      </ol>
 
+      <button class="btn primary" id="printNow">Print my QR ticket →</button>
       <button class="btn ghost" id="backTo1">← Back</button>
-    </section>
-
-    <!-- STEP 3: online confirmation -->
-    <section class="step" data-step="3">
-      <div class="processing" id="processing">
-        <div class="spinner"></div>
-        <p>Authorising payment…</p>
-      </div>
-
-      <div class="success" id="onlineSuccess" hidden>
-        <div class="check">✓</div>
-        <h2>Payment confirmed</h2>
-        <p class="step-sub">Your seats are booked. Show this reference at the booth.</p>
-
-        <div class="receipt" id="receipt"></div>
-
-        <div class="shot-note">
-          <span class="shot-icon">📸</span>
-          <span><b>Screenshot this receipt.</b> It's your proof of payment — show it at the Multimedia Club booth to claim your seats.</span>
-        </div>
-
-        <button class="btn primary" id="doneOnline">Done</button>
-      </div>
     </section>
   </div>
 </div>
@@ -2120,9 +2062,9 @@
           <div class="t-row"><span>ONE-TIME CODE</span><b class="t-code" id="tCode">—</b></div>
         </div>
 
-        <div class="t-note">📸 SCREENSHOT THIS TICKET · SHOW AT BOOTH</div>
+        <div class="t-note">📸 SCREENSHOT THIS TICKET · SHOW AT COUNTER</div>
 
-        <div class="t-foot" id="tFoot">PAY AT THE BOOTH</div>
+        <div class="t-foot" id="tFoot">PAY AT THE COUNTER</div>
       </div>
     </div>
 
@@ -2140,7 +2082,29 @@
 
   <div class="stage-actions">
     <button class="btn primary" id="doneBtn" hidden>Done</button>
-    <p class="stage-hint" id="stageHint">Take this ticket to the booth to pay.</p>
+    <p class="stage-hint" id="stageHint">Printing your QR ticket…</p>
+  </div>
+
+  <!-- ============ SCREENSHOT NOTICE ============ -->
+  <div class="shot-notice" id="shotNotice" hidden role="alertdialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="notice-card">
+      <div class="notice-cam" aria-hidden="true">📸</div>
+      <h2 id="noticeTitle">Screenshot your QR code</h2>
+      <p>
+        This QR is your <b>only ticket</b> for <b id="noticeMovie">this movie</b>.
+        Take a screenshot now — you'll need to show it at the counter to pay and enter.
+      </p>
+
+      <div class="notice-recap">
+        <div class="nr"><span>Movie</span><b id="noticeMovieRow">—</b></div>
+        <div class="nr"><span>Date</span><b id="noticeDate">—</b></div>
+        <div class="nr"><span>Showtime</span><b id="noticeTime">—</b></div>
+        <div class="nr"><span>Tickets</span><b id="noticeQty">—</b></div>
+        <div class="nr"><span>One-time code</span><b class="nr-code" id="noticeCode">—</b></div>
+      </div>
+
+      <button class="btn primary" id="noticeOk">Got it — I'll screenshot</button>
+    </div>
   </div>
 </div>
 
@@ -2174,8 +2138,8 @@
   })();
 
   const TIERS = {
-    standard: { label: 'Standard',   price: 30, desc: 'Movie ticket only' },
-    snack:    { label: 'Snack Pack', price: 40, desc: 'Ticket + snacks & water' }
+    standard: { label: 'Standard',   price: 30 },
+    snack:    { label: 'Snack Pack', price: 40 }
   };
 
   const SHOWTIMES = ['11:00 AM', '1:30 PM', '4:00 PM', '7:00 PM'];
@@ -2237,7 +2201,6 @@
     qty: 1,
     maxQty: MAX_PER_MOVIE,
     code: null,
-    orderRef: null,
     matrix: null,
     printing: false,
     paperOut: 0,
@@ -2262,6 +2225,9 @@
   const doneBtn   = $('doneBtn');
   const stageHint = $('stageHint');
   const muteBtn   = $('muteBtn');
+
+  const shotNotice = $('shotNotice');
+  const noticeOk   = $('noticeOk');
 
   const bgStage   = $('bgStage');
   const dotsEl    = $('slideDots');
@@ -2296,8 +2262,6 @@
     }
     return s;
   }
-
-  const genOrderRef = () => 'MC-' + Math.floor(100000 + Math.random() * 900000);
 
   /* =========================================================
      DAY GRIDS
@@ -2406,7 +2370,6 @@
      ========================================================= */
 
   document.addEventListener('click', (e) => {
-    // Day 1 — A4 double-feature poster → choose a film
     const posterBtn = e.target.closest('.poster-a4');
     if (posterBtn && !posterBtn.disabled) {
       const day = DAYS.find((d) => d.key === posterBtn.dataset.day);
@@ -2415,7 +2378,6 @@
       return;
     }
 
-    // Day 2 — single movie card → straight to details
     const card = e.target.closest('.movie-card');
     if (card && !card.disabled) {
       const day = DAYS.find((d) => d.key === card.dataset.day);
@@ -2556,10 +2518,8 @@
 
     document.body.classList.add('intro-open');
 
-    // lights on
     introAt(140, () => introEl.classList.add('lights'));
 
-    // countdown leader: 3 → 2 → 1
     introAt(340, () => {
       introEl.classList.add('count');
       cdNum.textContent = '3';
@@ -2567,23 +2527,17 @@
     introAt(1090, () => { cdNum.textContent = '2'; });
     introAt(1840, () => { cdNum.textContent = '1'; });
 
-    // curtains part
     introAt(2620, () => introEl.classList.add('open'));
 
-    // title card
     introAt(3180, () => {
       introEl.classList.add('title');
       introEl.classList.remove('count');
     });
 
-    // fade out
     introAt(4980, endIntro);
   }
 
-  introSkip.addEventListener('click', (e) => {
-    e.stopPropagation();
-    endIntro();
-  });
+  introSkip.addEventListener('click', (e) => { e.stopPropagation(); endIntro(); });
   introEl.addEventListener('click', endIntro);
 
   document.addEventListener('keydown', (e) => {
@@ -2632,9 +2586,6 @@
       `;
     }).join('');
 
-    $('processing').hidden = false;
-    $('onlineSuccess').hidden = true;
-
     setStep(0);
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -2669,7 +2620,6 @@
     state.qty = 1;
     state.maxQty = Math.min(MAX_PER_MOVIE, left);
     state.code = null;
-    state.orderRef = null;
 
     const poster = $('sumPoster');
     poster.textContent = movie.emoji;
@@ -2686,9 +2636,6 @@
     renderTimeChips();
     renderQty();
     updateTotals();
-
-    $('processing').hidden = false;
-    $('onlineSuccess').hidden = true;
 
     setStep(1);
     overlay.hidden = false;
@@ -2727,6 +2674,7 @@
     const total = currentPrice() * state.qty;
     $('totalVal').textContent = peso(total);
     $('payTotal').textContent = peso(total);
+    $('payTotal2').textContent = peso(total);
   }
 
   $('tiers').addEventListener('click', (e) => {
@@ -2772,54 +2720,17 @@
     if (e.key === 'Escape' && !overlay.hidden) closeBooking();
   });
 
-  /* --- STEP 2: payment --- */
+  /* --- STEP 2: print ticket (pay at the counter) --- */
 
-  document.querySelectorAll('.pay-option').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.pay === 'online') handleOnlinePayment();
-      else handleInPersonPayment();
-    });
+  $('printNow').addEventListener('click', () => {
+    overlay.hidden = true;
+    openStage();
   });
 
   function reserveTickets() {
     const key = stockKey(state.day.key, state.movie.id);
     SOLD[key] = (SOLD[key] || 0) + state.qty;
     renderAllDays();
-  }
-
-  function handleOnlinePayment() {
-    setStep(3);
-    $('processing').hidden = false;
-    $('onlineSuccess').hidden = true;
-
-    setTimeout(() => {
-      reserveTickets();
-
-      state.orderRef = genOrderRef();
-      const m = state.movie;
-      const tier = TIERS[state.tier];
-      const total = tier.price * state.qty;
-
-      $('receipt').innerHTML = `
-        <div class="r-row"><span>Order reference</span><b>${state.orderRef}</b></div>
-        <div class="r-row"><span>Movie</span><b>${m.title}</b></div>
-        <div class="r-row"><span>Date</span><b>${fmtLong(state.day.date)}</b></div>
-        <div class="r-row"><span>Showtime</span><b>${state.time}</b></div>
-        <div class="r-row"><span>Ticket type</span><b>${tier.label}</b></div>
-        <div class="r-row"><span>Tickets</span><b>${state.qty}</b></div>
-        <div class="r-row hr"><span>Paid</span><b>${peso(total)}</b></div>
-      `;
-
-      $('processing').hidden = true;
-      $('onlineSuccess').hidden = false;
-    }, 1400);
-  }
-
-  $('doneOnline').addEventListener('click', closeBooking);
-
-  function handleInPersonPayment() {
-    overlay.hidden = true;
-    openStage();
   }
 
   /* =========================================================
@@ -3039,7 +2950,9 @@
     document.body.style.overflow = 'hidden';
 
     doneBtn.hidden = true;
+    shotNotice.hidden = true;
     stageHint.hidden = false;
+    stageHint.textContent = 'Printing your QR ticket…';
     screenEl.textContent = 'READY';
     screenEl.classList.remove('busy');
 
@@ -3052,6 +2965,7 @@
 
   function closeStage() {
     stage.hidden = true;
+    shotNotice.hidden = true;
     document.body.style.overflow = '';
   }
 
@@ -3086,10 +3000,7 @@
     $('tQty').textContent    = state.qty + (state.qty === 1 ? ' person' : ' people');
     $('tType').textContent   = tier.label;
     $('tCode').textContent   = state.code;
-    $('tFoot').innerHTML     = `PAY <b>${peso(total)}</b> AT THE BOOTH · NON-REFUNDABLE`;
-
-    stageHint.innerHTML =
-      `Pay <b>${peso(total)}</b> at the booth and show the QR — and <b>screenshot this ticket</b> in case you close the page.`;
+    $('tFoot').innerHTML     = `PAY <b>${peso(total)}</b> AT THE COUNTER · NON-REFUNDABLE`;
 
     ticket.style.transform = 'translateY(100%)';
     renderQR(0);
@@ -3099,7 +3010,6 @@
     printer.classList.add('printing');
     screenEl.textContent = 'PRINTING';
     screenEl.classList.add('busy');
-    stageHint.hidden = true;
 
     playPrintSound(2.6);
     await sleep(380);
@@ -3125,9 +3035,36 @@
     playChime();
 
     state.printing = false;
-    doneBtn.hidden = false;
-    stageHint.hidden = false;
+
+    // Pop the screenshot notice
+    showShotNotice();
   }
+
+  /* =========================================================
+     SCREENSHOT NOTICE
+     ========================================================= */
+
+  function showShotNotice() {
+    const m = state.movie;
+    const tier = TIERS[state.tier];
+
+    $('noticeMovie').textContent    = m.title;
+    $('noticeMovieRow').textContent = m.title;
+    $('noticeDate').textContent     = fmtLong(state.day.date);
+    $('noticeTime').textContent     = state.time;
+    $('noticeQty').textContent      = state.qty + ' × ' + tier.label;
+    $('noticeCode').textContent     = state.code;
+
+    shotNotice.hidden = false;
+    noticeOk.focus({ preventScroll: true });
+  }
+
+  noticeOk.addEventListener('click', () => {
+    shotNotice.hidden = true;
+    stageHint.textContent = 'Screenshot saved? Show the QR at the counter and pay.';
+    doneBtn.hidden = false;
+    doneBtn.focus({ preventScroll: true });
+  });
 
   doneBtn.addEventListener('click', closeStage);
 
@@ -3147,7 +3084,7 @@
 
   window.addEventListener('load', () => {
     if (typeof qrcode !== 'function') {
-      console.warn('QR library not loaded — in-person tickets may fail.');
+      console.warn('QR library not loaded — tickets may fail.');
     }
   });
 })();
