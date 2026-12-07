@@ -45,8 +45,258 @@
     overflow-x: hidden;
   }
 
+  body.intro-open { overflow: hidden; }
+
   button, a { -webkit-tap-highlight-color: transparent; }
   button { touch-action: manipulation; }
+
+  /* =========================================================
+     CINEMA INTRO
+     ========================================================= */
+
+  .cinema-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    background: #000;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: opacity .8s ease;
+  }
+  .cinema-intro.finish {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* projector light cone */
+  .intro-beam {
+    position: absolute;
+    top: -14%;
+    left: 50%;
+    width: 150%;
+    height: 130%;
+    transform: translateX(-50%);
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .55s ease;
+    background: radial-gradient(48% 44% at 50% 0%,
+      rgba(255,244,200,.30) 0%,
+      rgba(255,222,130,.13) 34%,
+      rgba(255,212,0,0) 72%);
+    mix-blend-mode: screen;
+  }
+  .cinema-intro.lights .intro-beam {
+    opacity: 1;
+    animation: beamFlicker 2.6s ease-in-out infinite;
+  }
+  @keyframes beamFlicker {
+    0%, 100% { opacity: .92; }
+    47%      { opacity: 1; }
+    49%      { opacity: .78; }
+    51%      { opacity: .97; }
+  }
+
+  /* curtains */
+  .curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 51%;
+    z-index: 3;
+    background:
+      repeating-linear-gradient(90deg,
+        rgba(0,0,0,.46) 0px,
+        rgba(0,0,0,.10) 12px,
+        rgba(255,255,255,.055) 26px,
+        rgba(0,0,0,.10) 40px,
+        rgba(0,0,0,.46) 52px),
+      linear-gradient(180deg, #5d1414 0%, #3c0a0a 52%, #1b0404 100%);
+    box-shadow: inset 0 0 110px rgba(0,0,0,.85);
+    transition: transform 1.05s cubic-bezier(.62,.04,.22,1);
+    will-change: transform;
+  }
+  .curtain::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 26px;
+    background: linear-gradient(90deg, rgba(0,0,0,.55), rgba(0,0,0,0));
+    pointer-events: none;
+  }
+  .curtain-l { left: 0; }
+  .curtain-l::after { right: -24px; transform: scaleX(-1); }
+  .curtain-r { right: 0; }
+  .curtain-r::after { left: -24px; }
+
+  .cinema-intro.open .curtain-l { transform: translateX(-101%); }
+  .cinema-intro.open .curtain-r { transform: translateX(101%); }
+
+  /* stage: countdown + title */
+  .intro-stage {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+  }
+
+  /* countdown leader */
+  .countdown {
+    position: absolute;
+    width: min(56vw, 300px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(.86);
+    transition: opacity .45s ease, transform .5s cubic-bezier(.2,.8,.3,1.25);
+  }
+  .cinema-intro.count .countdown {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .cinema-intro.title .countdown {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+
+  .cd-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: clamp(2px, .5vw, 4px) solid rgba(255,255,255,.40);
+    box-shadow: 0 0 34px rgba(255,255,255,.12),
+                inset 0 0 34px rgba(255,255,255,.06);
+  }
+
+  .cd-h, .cd-v {
+    position: absolute;
+    background: rgba(255,255,255,.32);
+  }
+  .cd-h { left: 0; right: 0; top: 50%; height: 1px; }
+  .cd-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+  .cd-sweep {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+      rgba(255,212,0,.55) 0deg,
+      rgba(255,212,0,.14) 58deg,
+      rgba(255,212,0,0) 92deg,
+      rgba(255,212,0,0) 360deg);
+    -webkit-mask: radial-gradient(circle at 50% 50%, #000 0 60%, transparent 61%);
+    mask: radial-gradient(circle at 50% 50%, #000 0 60%, transparent 61%);
+    animation: cdSweep .75s linear infinite;
+  }
+  @keyframes cdSweep { to { transform: rotate(360deg); } }
+
+  .cd-num {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(72px, 23vw, 152px);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: 1;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 46px rgba(255,212,0,.55), 0 10px 34px rgba(0,0,0,.85);
+  }
+
+  /* title card */
+  .intro-title {
+    position: absolute;
+    width: 100%;
+    max-width: 760px;
+    padding: 0 24px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .75s ease, transform .75s cubic-bezier(.2,.8,.3,1);
+  }
+  .cinema-intro.title .intro-title {
+    opacity: 1;
+    transform: none;
+  }
+
+  .intro-eyebrow {
+    margin: 0 0 16px;
+    font-size: clamp(9px, 1.6vw, 11px);
+    font-weight: 900;
+    letter-spacing: .34em;
+    text-transform: uppercase;
+    color: rgba(255,212,0,.88);
+    text-indent: .34em;
+  }
+
+  .intro-title h1 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 6.8vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 10px 48px rgba(0,0,0,.9), 0 0 64px rgba(255,212,0,.22);
+  }
+  .intro-title h1 em { font-style: normal; color: var(--yellow); }
+
+  .intro-sub {
+    margin: 0;
+    font-size: clamp(10.5px, 2vw, 13.5px);
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(246,243,230,.62);
+  }
+
+  /* film grain over everything */
+  .intro-grain {
+    position: absolute;
+    inset: -25%;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .7s ease;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.6'/></svg>");
+    background-size: 170px 170px;
+    mix-blend-mode: overlay;
+    animation: grainShift .48s steps(3) infinite;
+  }
+  .cinema-intro.lights .intro-grain { opacity: .2; }
+
+  @keyframes grainShift {
+    0%   { transform: translate(0, 0); }
+    33%  { transform: translate(-7px, 5px); }
+    66%  { transform: translate(6px, -6px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .intro-skip {
+    position: absolute;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 6;
+    padding: 12px 19px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,212,0,.42);
+    background: rgba(0,0,0,.45);
+    color: var(--yellow);
+    font: 800 11.5px/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .4s, background .2s, color .2s;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .cinema-intro.lights .intro-skip { opacity: 1; }
+  .intro-skip:hover { background: var(--yellow); color: #12110b; }
 
   /* ================= BACKGROUND SLIDESHOW ================= */
 
@@ -455,9 +705,18 @@
     gap: clamp(11px, 2vw, 18px);
   }
 
+  /* two A4 posters, centred side by side */
   .movie-grid.poster-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
     gap: clamp(14px, 2.4vw, 22px);
+  }
+  .movie-grid.poster-grid .poster-a4 {
+    flex: 1 1 208px;
+    width: auto;
+    max-width: 320px;
   }
 
   /* ================= A4 DOUBLE-FEATURE POSTER ================= */
@@ -467,7 +726,6 @@
     flex-direction: column;
     width: 100%;
     max-width: 320px;
-    justify-self: center;
     aspect-ratio: 210 / 297;          /* true A4 proportion */
     padding: 0;
     overflow: hidden;
@@ -1585,15 +1843,14 @@
     .receipt { padding: 12px; }
     .r-row { font-size: 11.5px; }
 
-    .movie-grid.poster-grid { grid-template-columns: 1fr; }
-    .poster-a4 { max-width: 300px; }
+    .movie-grid.poster-grid .poster-a4 { max-width: 300px; }
+    .countdown { width: min(72vw, 260px); }
   }
 
   @media (max-width: 380px) {
     .tiers { grid-template-columns: 1fr; }
     .hstat { flex: 1 1 100%; }
     .hero-copy h1 { font-size: 27px; }
-    .poster-a4 { max-width: 260px; }
   }
 
   @media (min-width: 1100px) {
@@ -1602,16 +1859,48 @@
 
   @media (prefers-reduced-motion: reduce) {
     .printer.printing { animation: none; }
-    .movie-card, .pay-option, .btn, .tier, .bg-slide, .bg-art, .poster-a4, .pick { transition: none; }
+    .movie-card, .pay-option, .btn, .tier, .bg-slide, .bg-art,
+    .poster-a4, .pick, .curtain, .countdown, .intro-title { transition: none; }
     .bg-art { transform: none !important; }
     .hero-copy > *, .hero-bar { animation: none; }
-    .live-dot { animation: none; }
+    .live-dot, .intro-beam, .intro-grain, .cd-sweep { animation: none; }
     html { scroll-behavior: auto; }
   }
 </style>
 </head>
 <body>
 
+<!-- ================= CINEMA INTRO ================= -->
+<div class="cinema-intro" id="cinemaIntro">
+  <div class="intro-beam" aria-hidden="true"></div>
+
+  <div class="curtain curtain-l" aria-hidden="true"></div>
+  <div class="curtain curtain-r" aria-hidden="true"></div>
+
+  <div class="intro-stage">
+    <div class="countdown" id="countdown" aria-hidden="true">
+      <div class="cd-sweep"></div>
+      <div class="cd-ring"></div>
+      <div class="cd-h"></div>
+      <div class="cd-v"></div>
+      <div class="cd-num" id="cdNum">3</div>
+    </div>
+
+    <div class="intro-title">
+      <p class="intro-eyebrow">The Multimedia Club presents</p>
+      <h1>Movie Booth <em>Selections</em></h1>
+      <p class="intro-sub">Two Days Only · Dec 10 &amp; 11</p>
+    </div>
+  </div>
+
+  <div class="intro-grain" aria-hidden="true"></div>
+
+  <button class="intro-skip" id="introSkip" type="button">Skip intro →</button>
+</div>
+
+<noscript><style>.cinema-intro{display:none !important}</style></noscript>
+
+<!-- ================= BACKGROUND SLIDESHOW ================= -->
 <div class="bg-stage" id="bgStage" aria-hidden="true"></div>
 <div class="bg-scrim" aria-hidden="true"></div>
 
@@ -1647,7 +1936,7 @@
         <a class="btn ghost hero-btn" href="#day-dec11">Browse Dec 11 →</a>
       </div>
       <ul class="hero-stats">
-        <li class="hstat"><b id="statFilms">10</b><span>Films</span></li>
+        <li class="hstat"><b id="statFilms">8</b><span>Films</span></li>
         <li class="hstat"><b>2</b><span>Days</span></li>
         <li class="hstat"><b>30</b><span>Seats / film</span></li>
         <li class="hstat"><b>₱30–₱40</b><span>Per ticket</span></li>
@@ -1666,7 +1955,7 @@
   <div class="page-body">
     <div class="page-inner">
 
-      <!-- ============ DAY 1: A4 DOUBLE-FEATURE POSTERS ============ -->
+      <!-- ============ DAY 1: TWO A4 DOUBLE-FEATURE POSTERS ============ -->
       <section class="day-section" id="day-dec10" data-day="dec10">
         <div class="day-head">
           <h2>December 10 <span class="day-pill">Day 1</span></h2>
@@ -1892,7 +2181,7 @@
   const SHOWTIMES = ['11:00 AM', '1:30 PM', '4:00 PM', '7:00 PM'];
 
   /* ---------------------------------------------------------
-     DAY 1 — three A4 posters, each holding TWO films
+     DAY 1 — TWO A4 posters, each holding TWO films
      --------------------------------------------------------- */
   const DAYS = [
     {
@@ -1910,15 +2199,8 @@
         {
           id: 'p2',
           movies: [
-            { id: '1103', title: 'Spirited Away',  genre: 'Anime · Fantasy',     rating: 'PG', runtime: '2h 05m', hue: 350, emoji: '🐉' },
-            { id: '1104', title: 'The Wild Robot', genre: 'Animation · Adventure', rating: 'PG', runtime: '1h 42m', hue: 150, emoji: '🦆' }
-          ]
-        },
-        {
-          id: 'p3',
-          movies: [
-            { id: '1105', title: 'A Silent Voice', genre: 'Anime · Drama',       rating: 'PG-13', runtime: '2h 10m', hue: 265, emoji: '🕊️' },
-            { id: '1106', title: 'Wolfwalkers',    genre: 'Animation · Fantasy', rating: 'PG',    runtime: '1h 43m', hue: 90,  emoji: '🐺' }
+            { id: '1103', title: 'Spirited Away',  genre: 'Anime · Fantasy',        rating: 'PG', runtime: '2h 05m', hue: 350, emoji: '🐉' },
+            { id: '1104', title: 'The Wild Robot', genre: 'Animation · Adventure',  rating: 'PG', runtime: '1h 42m', hue: 150, emoji: '🦆' }
           ]
         }
       ]
@@ -2237,6 +2519,76 @@
   if (reduceMotion.addEventListener) {
     reduceMotion.addEventListener('change', startBgAuto);
   }
+
+  /* =========================================================
+     CINEMA INTRO
+     ========================================================= */
+
+  const introEl   = $('cinemaIntro');
+  const introSkip = $('introSkip');
+  const cdNum     = $('cdNum');
+
+  let introDone = false;
+  let introTimers = [];
+
+  const introAt = (ms, fn) => introTimers.push(setTimeout(fn, ms));
+
+  function clearIntroTimers() {
+    introTimers.forEach(clearTimeout);
+    introTimers = [];
+  }
+
+  function endIntro() {
+    if (introDone) return;
+    introDone = true;
+    clearIntroTimers();
+    document.body.classList.remove('intro-open');
+    introEl.classList.add('finish');
+    setTimeout(() => { introEl.style.display = 'none'; }, 900);
+  }
+
+  function runIntro() {
+    if (reduceMotion.matches) {
+      introEl.style.display = 'none';
+      introDone = true;
+      return;
+    }
+
+    document.body.classList.add('intro-open');
+
+    // lights on
+    introAt(140, () => introEl.classList.add('lights'));
+
+    // countdown leader: 3 → 2 → 1
+    introAt(340, () => {
+      introEl.classList.add('count');
+      cdNum.textContent = '3';
+    });
+    introAt(1090, () => { cdNum.textContent = '2'; });
+    introAt(1840, () => { cdNum.textContent = '1'; });
+
+    // curtains part
+    introAt(2620, () => introEl.classList.add('open'));
+
+    // title card
+    introAt(3180, () => {
+      introEl.classList.add('title');
+      introEl.classList.remove('count');
+    });
+
+    // fade out
+    introAt(4980, endIntro);
+  }
+
+  introSkip.addEventListener('click', (e) => {
+    e.stopPropagation();
+    endIntro();
+  });
+  introEl.addEventListener('click', endIntro);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !introDone) endIntro();
+  });
 
   /* =========================================================
      BOOKING FLOW
@@ -2790,6 +3142,8 @@
   buildBackground();
   renderQR(0);
   ticket.style.transform = 'translateY(100%)';
+
+  runIntro();
 
   window.addEventListener('load', () => {
     if (typeof qrcode !== 'function') {
