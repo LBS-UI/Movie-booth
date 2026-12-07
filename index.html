@@ -51,7 +51,7 @@
   button { touch-action: manipulation; }
 
   /* =========================================================
-     CINEMA INTRO
+     CINEMA INTRO  (countdown + title card, no curtains)
      ========================================================= */
 
   .cinema-intro {
@@ -94,26 +94,6 @@
     49%      { opacity: .78; }
     51%      { opacity: .97; }
   }
-
-  .curtain {
-    position: absolute;
-    top: 0; bottom: 0;
-    width: 51%;
-    z-index: 3;
-    background:
-      repeating-linear-gradient(90deg,
-        rgba(0,0,0,.46) 0px, rgba(0,0,0,.10) 12px,
-        rgba(255,255,255,.055) 26px, rgba(0,0,0,.10) 40px,
-        rgba(0,0,0,.46) 52px),
-      linear-gradient(180deg, #5d1414 0%, #3c0a0a 52%, #1b0404 100%);
-    box-shadow: inset 0 0 110px rgba(0,0,0,.85);
-    transition: transform 1.05s cubic-bezier(.62,.04,.22,1);
-    will-change: transform;
-  }
-  .curtain-l { left: 0; }
-  .curtain-r { right: 0; }
-  .cinema-intro.open .curtain-l { transform: translateX(-101%); }
-  .cinema-intro.open .curtain-r { transform: translateX(101%); }
 
   .intro-stage {
     position: relative;
@@ -286,12 +266,18 @@
   }
   .bg-slide.on .bg-art { transform: scale(1.17); }
 
+  /* big placeholder label: "MOVIE 1" … "MOVIE 10" */
   .bg-art::after {
-    content: attr(data-emoji);
-    font-size: min(52vw, 52vh);
+    content: attr(data-label);
+    font-size: min(19vw, 19vh);
+    font-weight: 900;
+    letter-spacing: -.045em;
     line-height: 1;
-    opacity: .07;
-    filter: saturate(.55);
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    text-transform: uppercase;
+    opacity: .10;
   }
 
   .bg-scrim {
@@ -1828,7 +1814,7 @@
   @media (prefers-reduced-motion: reduce) {
     .printer.printing { animation: none; }
     .movie-card, .btn, .tier, .bg-slide, .bg-art,
-    .poster-a4, .pick, .curtain, .countdown, .intro-title { transition: none; }
+    .poster-a4, .pick, .countdown, .intro-title { transition: none; }
     .bg-art { transform: none !important; }
     .hero-copy > *, .hero-bar { animation: none; }
     .live-dot, .intro-beam, .intro-grain, .cd-sweep, .notice-cam { animation: none; }
@@ -1838,12 +1824,9 @@
 </head>
 <body>
 
-<!-- ================= CINEMA INTRO ================= -->
+<!-- ================= CINEMA INTRO (countdown only) ================= -->
 <div class="cinema-intro" id="cinemaIntro">
   <div class="intro-beam" aria-hidden="true"></div>
-
-  <div class="curtain curtain-l" aria-hidden="true"></div>
-  <div class="curtain curtain-r" aria-hidden="true"></div>
 
   <div class="intro-stage">
     <div class="countdown" id="countdown" aria-hidden="true">
@@ -1914,7 +1897,7 @@
     <div class="hero-bar">
       <div class="hero-caption">
         <span class="live-dot" aria-hidden="true"></span>
-        Now showing · <b id="bgTitle">—</b> <span id="bgDay">—</span>
+        Now showing · <b id="bgTitle">Movie 1</b> <span id="bgDay"></span>
       </div>
       <div class="dots" id="slideDots" role="group" aria-label="Background slideshow"></div>
     </div>
@@ -2296,7 +2279,13 @@
     `;
   }
 
-  function renderPosterCard(day, poster) {
+  /**
+   * A4 double-feature poster.
+   * @param {number} idx zero-based poster index → label "Poster 1", "Poster 2"…
+   */
+  function renderPosterCard(day, poster, idx) {
+    const posterNo = idx + 1;
+
     const panes = poster.movies.map((m) => {
       const left = remaining(day.key, m.id);
       const out = left <= 0;
@@ -2326,9 +2315,9 @@
               data-day="${day.key}"
               data-poster="${poster.id}"
               ${allOut ? 'disabled aria-disabled="true"' : ''}
-              aria-label="Double feature poster: ${label}. Tap to choose a movie.">
+              aria-label="Poster ${posterNo}: ${label}. Tap to choose a movie.">
         <div class="a4-head">
-          <span class="a4-club">The Multimedia Club</span>
+          <span class="a4-club">Poster ${posterNo}</span>
           <span class="a4-date">${day.label}</span>
         </div>
         <div class="a4-films">${panes}</div>
@@ -2354,7 +2343,7 @@
 
     if (day.posters) {
       grid.classList.add('poster-grid');
-      grid.innerHTML = day.posters.map((p) => renderPosterCard(day, p)).join('');
+      grid.innerHTML = day.posters.map((p, i) => renderPosterCard(day, p, i)).join('');
     } else {
       grid.classList.remove('poster-grid');
       grid.innerHTML = movies.map((m) => renderMovieCard(day, m)).join('');
@@ -2387,10 +2376,12 @@
   });
 
   /* =========================================================
-     FULL-PAGE BACKGROUND SLIDESHOW
+     FULL-PAGE BACKGROUND SLIDESHOW — "Movie 1" … "Movie 10"
      ========================================================= */
 
-  const BG_MS = 4600;
+  const BG_MS    = 4600;
+  const BG_COUNT = 10;
+  const BG_HUES  = [220, 30, 350, 150, 265, 0, 45, 285, 195, 120];
 
   let bgItems = [];
   let bgSlides = [];
@@ -2409,20 +2400,26 @@
 
   function buildBackground() {
     bgItems = [];
-    DAYS.forEach((day) => dayMovies(day).forEach((movie) => bgItems.push({ day, movie })));
 
-    bgStage.innerHTML = bgItems.map(({ movie }, i) => `
+    for (let i = 0; i < BG_COUNT; i++) {
+      bgItems.push({
+        label: 'Movie ' + (i + 1),
+        hue: BG_HUES[i % BG_HUES.length]
+      });
+    }
+
+    bgStage.innerHTML = bgItems.map((item, i) => `
       <div class="bg-slide${i === 0 ? ' on' : ''}">
-        <div class="bg-art" data-emoji="${movie.emoji}"
-             style="background:${bgGradient(movie.hue)}"></div>
+        <div class="bg-art" data-label="${item.label}"
+             style="background:${bgGradient(item.hue)}"></div>
       </div>
     `).join('');
 
     bgSlides = Array.from(bgStage.children);
 
-    dotsEl.innerHTML = bgItems.map(({ movie }, i) => `
+    dotsEl.innerHTML = bgItems.map((item, i) => `
       <button class="dot${i === 0 ? ' on' : ''}" type="button" data-i="${i}"
-              aria-label="Background: ${movie.title}"></button>
+              aria-label="Background: ${item.label}"></button>
     `).join('');
 
     bgIndex = 0;
@@ -2433,8 +2430,8 @@
   function setBgCaption(i) {
     const item = bgItems[i];
     if (!item) return;
-    bgTitle.textContent = item.movie.title;
-    bgDay.textContent = '· ' + item.day.label;
+    bgTitle.textContent = item.label;
+    bgDay.textContent = '';
   }
 
   function goBg(i, user = false) {
@@ -2483,7 +2480,7 @@
   }
 
   /* =========================================================
-     CINEMA INTRO
+     CINEMA INTRO — countdown only, no curtains
      ========================================================= */
 
   const introEl   = $('cinemaIntro');
@@ -2518,23 +2515,22 @@
 
     document.body.classList.add('intro-open');
 
+    // projector light on
     introAt(140, () => introEl.classList.add('lights'));
 
-    introAt(340, () => {
-      introEl.classList.add('count');
-      cdNum.textContent = '3';
-    });
+    // countdown leader: 3 → 2 → 1
+    introAt(340,  () => { introEl.classList.add('count'); cdNum.textContent = '3'; });
     introAt(1090, () => { cdNum.textContent = '2'; });
     introAt(1840, () => { cdNum.textContent = '1'; });
 
-    introAt(2620, () => introEl.classList.add('open'));
-
-    introAt(3180, () => {
+    // countdown fades out, title card fades in
+    introAt(2560, () => {
       introEl.classList.add('title');
       introEl.classList.remove('count');
     });
 
-    introAt(4980, endIntro);
+    // fade the whole intro away
+    introAt(4500, endIntro);
   }
 
   introSkip.addEventListener('click', (e) => { e.stopPropagation(); endIntro(); });
