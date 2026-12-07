@@ -23,7 +23,6 @@
 
     --head-h:    72px;
 
-    /* fluid ticket / printer — scales from phones to desktops */
     --ticket-w:  clamp(200px, 62vw, 288px);
     --ticket-h:  calc(var(--ticket-w) * 1.45);
     --printer-w: calc(var(--ticket-w) + clamp(70px, 22vw, 136px));
@@ -32,10 +31,7 @@
 
   [hidden] { display: none !important; }
 
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   html, body { height: 100%; }
 
   body {
@@ -173,11 +169,7 @@
     text-decoration: none;
     transition: all .18s;
   }
-  .site-nav a:hover {
-    color: #111;
-    background: var(--yellow);
-    border-color: var(--yellow);
-  }
+  .site-nav a:hover { color: #111; background: var(--yellow); border-color: var(--yellow); }
 
   /* ================= MAIN / HERO ================= */
 
@@ -302,8 +294,6 @@
     color: var(--dim);
   }
 
-  /* hero bottom bar: caption + dots */
-
   .hero-bar {
     display: flex;
     align-items: center;
@@ -345,11 +335,7 @@
     text-overflow: ellipsis;
     max-width: 40vw;
   }
-  .hero-caption #bgDay {
-    color: var(--dim);
-    font-size: 10px;
-    letter-spacing: .08em;
-  }
+  .hero-caption #bgDay { color: var(--dim); font-size: 10px; letter-spacing: .08em; }
 
   .live-dot {
     width: 7px;
@@ -469,7 +455,180 @@
     gap: clamp(11px, 2vw, 18px);
   }
 
-  /* ================= MOVIE CARD ================= */
+  .movie-grid.poster-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
+    gap: clamp(14px, 2.4vw, 22px);
+  }
+
+  /* ================= A4 DOUBLE-FEATURE POSTER ================= */
+
+  .poster-a4 {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    justify-self: center;
+    aspect-ratio: 210 / 297;          /* true A4 proportion */
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: linear-gradient(165deg, #1c1a12 0%, #100f0a 100%);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 22px 44px -28px rgba(0,0,0,.95);
+    transition: transform .22s ease, border-color .22s, box-shadow .22s;
+  }
+  .poster-a4:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+  }
+  .poster-a4:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    filter: grayscale(.6);
+  }
+
+  .a4-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 9px 11px;
+    border-bottom: 1px solid rgba(255,212,0,.18);
+    background: rgba(255,212,0,.05);
+    font-size: clamp(6.6px, 1.9vw, 8.4px);
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+  .a4-club { color: var(--yellow); white-space: nowrap; }
+  .a4-date { color: var(--dim); white-space: nowrap; }
+
+  .a4-films {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .a4-pane {
+    position: relative;
+    flex: 1 1 50%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    padding: 9px 11px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    background:
+      radial-gradient(135% 105% at 100% 0%,
+        hsl(var(--hue) 62% 40% / .62), transparent 62%),
+      linear-gradient(120deg, hsl(var(--hue) 34% 14%), #0d0c08 92%);
+  }
+  .a4-pane:last-child { border-bottom: 0; }
+
+  .a4-pane-info {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    padding-right: 34px;
+  }
+
+  .a4-pane-info h4 {
+    margin: 0 0 3px;
+    font-size: clamp(12px, 3.2vw, 14.5px);
+    font-weight: 900;
+    letter-spacing: -.018em;
+    line-height: 1.12;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,.75);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .a4-pane-info p {
+    margin: 0 0 5px;
+    font-size: clamp(7.5px, 2.1vw, 9px);
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(246,243,230,.6);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .a4-left {
+    display: inline-block;
+    font-size: clamp(7.5px, 2.1vw, 9px);
+    font-weight: 900;
+    letter-spacing: .07em;
+    color: var(--yellow);
+  }
+  .a4-left.low { color: #ff8a5c; }
+  .a4-left.out { color: var(--dim); }
+
+  .a4-emoji {
+    position: absolute;
+    right: 6px;
+    bottom: 2px;
+    z-index: 1;
+    font-size: clamp(26px, 7.4vw, 42px);
+    line-height: 1;
+    opacity: .5;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,.7));
+  }
+
+  .a4-rating {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    z-index: 2;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: rgba(0,0,0,.55);
+    border: 1px solid rgba(255,212,0,.34);
+    color: var(--yellow);
+    font-size: clamp(6.4px, 1.7vw, 7.6px);
+    font-weight: 900;
+    letter-spacing: .07em;
+  }
+
+  .a4-pane.is-out .a4-pane-info h4 { color: rgba(255,255,255,.5); }
+  .a4-pane.is-out .a4-emoji { opacity: .2; }
+
+  .a4-foot {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    background: linear-gradient(180deg, rgba(255,212,0,.12), rgba(255,212,0,.03));
+    border-top: 1px solid rgba(255,212,0,.2);
+    font-size: clamp(7px, 2vw, 8.8px);
+    font-weight: 900;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .a4-arrow { font-size: 12px; }
+
+  @media (hover: hover) {
+    .poster-a4:hover:not(:disabled) {
+      transform: translateY(-6px) rotate(-.35deg);
+      border-color: var(--yellow);
+      box-shadow: 0 32px 60px -28px rgba(0,0,0,.98),
+                  0 0 0 1px rgba(255,212,0,.4);
+    }
+  }
+
+  /* ================= MOVIE CARD (Day 2) ================= */
 
   .movie-card {
     background: var(--panel);
@@ -483,15 +642,8 @@
     color: inherit;
     transition: transform .22s ease, border-color .22s, box-shadow .22s;
   }
-  .movie-card:focus-visible {
-    outline: 2px solid var(--yellow);
-    outline-offset: 3px;
-  }
-  .movie-card:disabled {
-    cursor: not-allowed;
-    opacity: .55;
-    filter: grayscale(.6);
-  }
+  .movie-card:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+  .movie-card:disabled { cursor: not-allowed; opacity: .55; filter: grayscale(.6); }
 
   @media (hover: hover) {
     .movie-card:hover:not(:disabled) {
@@ -502,9 +654,9 @@
     }
     .movie-card:hover:not(:disabled) .cta { color: var(--yellow); }
     .pay-option:hover { border-color: var(--yellow); background: #1d1b11; transform: translateY(-2px); }
+    .pick:hover:not(:disabled) { border-color: var(--yellow); background: #1d1b11; transform: translateY(-2px); }
     .chip:hover { border-color: var(--border-2); color: var(--text); }
     .tier:hover { border-color: var(--border-2); background: #1c1a12; }
-    .nav-btn:hover { background: var(--yellow); border-color: var(--yellow); color: #12110b; }
   }
 
   .poster {
@@ -514,8 +666,7 @@
     place-items: center;
     overflow: hidden;
     background:
-      radial-gradient(120% 92% at 50% 0%,
-        hsl(var(--hue) 62% 40% / .82), transparent 62%),
+      radial-gradient(120% 92% at 50% 0%, hsl(var(--hue) 62% 40% / .82), transparent 62%),
       linear-gradient(180deg, hsl(var(--hue) 30% 15%), #0c0b07 88%);
   }
   .poster::after {
@@ -652,6 +803,7 @@
     line-height: 1;
     cursor: pointer;
     transition: background .2s, color .2s, border-color .2s;
+    z-index: 3;
   }
   .close:hover { background: var(--yellow); border-color: var(--yellow); color: #12110b; }
 
@@ -661,6 +813,57 @@
     from { opacity: 0; transform: translateX(10px); }
     to   { opacity: 1; transform: none; }
   }
+
+  /* --- step 0: pick a movie --- */
+
+  .pick-head { padding-right: 38px; margin-bottom: 18px; }
+  .pick-head .m-day {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 6px;
+  }
+
+  .pick-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+
+  .pick {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #16150e;
+    color: var(--text);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .15s;
+  }
+  .pick:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .pick:disabled { opacity: .5; cursor: not-allowed; }
+
+  .pick-thumb {
+    width: 52px;
+    height: 70px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  }
+
+  .pick-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .pick-text b { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+  .pick-text small { font-size: 11px; color: var(--dim); line-height: 1.35; }
+  .pick-text .pick-seats { color: var(--yellow); font-weight: 800; }
+  .pick-text .pick-seats.out { color: var(--dim); }
+
+  /* --- step 1 --- */
 
   .m-summary {
     display: flex;
@@ -757,11 +960,7 @@
     box-shadow: 0 10px 22px -12px rgba(255,212,0,.9);
   }
 
-  .tiers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-  }
+  .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
   .tier {
     position: relative;
     display: flex;
@@ -790,16 +989,8 @@
     color: var(--yellow);
     line-height: 1.1;
   }
-  .tier-name {
-    font-size: 12.5px;
-    font-weight: 800;
-    margin-top: 3px;
-  }
-  .tier-desc {
-    font-size: 10.5px;
-    color: var(--dim);
-    line-height: 1.35;
-  }
+  .tier-name { font-size: 12.5px; font-weight: 800; margin-top: 3px; }
+  .tier-desc { font-size: 10.5px; color: var(--dim); line-height: 1.35; }
   .tier.on .tier-desc { color: var(--muted); }
   .tier-tag {
     position: absolute;
@@ -892,6 +1083,8 @@
   }
   .btn.ghost:hover { color: var(--yellow); border-color: var(--border-2); }
 
+  /* --- step 2 --- */
+
   .step-title {
     margin: 0 0 6px;
     font-size: clamp(17px, 4.6vw, 20px);
@@ -937,6 +1130,8 @@
   .pay-text b { font-size: 14px; font-weight: 800; }
   .pay-text small { font-size: 11px; color: var(--dim); line-height: 1.4; }
   .pay-arrow { color: var(--yellow); font-size: 17px; flex: 0 0 auto; }
+
+  /* --- step 3 --- */
 
   .success { text-align: center; padding: 4px 0 0; }
   .check {
@@ -1070,8 +1265,6 @@
     margin: auto 0;
   }
 
-  /* ---------- ticket paper ---------- */
-
   .paper-window {
     position: absolute;
     left: 50%;
@@ -1144,19 +1337,9 @@
     text-overflow: ellipsis;
   }
 
-  .t-qr {
-    width: 52%;
-    height: auto;
-    display: block;
-    flex: 0 0 auto;
-  }
+  .t-qr { width: 52%; height: auto; display: block; flex: 0 0 auto; }
 
-  .t-rows {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
+  .t-rows { width: 100%; display: flex; flex-direction: column; gap: 2px; }
   .t-row {
     display: flex;
     align-items: baseline;
@@ -1209,8 +1392,6 @@
     color: #8d8972;
   }
   .t-foot b { color: #131208; }
-
-  /* ---------- printer body ---------- */
 
   .printer {
     position: absolute;
@@ -1403,12 +1584,16 @@
     .m-summary { padding-right: 34px; }
     .receipt { padding: 12px; }
     .r-row { font-size: 11.5px; }
+
+    .movie-grid.poster-grid { grid-template-columns: 1fr; }
+    .poster-a4 { max-width: 300px; }
   }
 
   @media (max-width: 380px) {
     .tiers { grid-template-columns: 1fr; }
     .hstat { flex: 1 1 100%; }
     .hero-copy h1 { font-size: 27px; }
+    .poster-a4 { max-width: 260px; }
   }
 
   @media (min-width: 1100px) {
@@ -1417,7 +1602,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .printer.printing { animation: none; }
-    .movie-card, .pay-option, .btn, .tier, .bg-slide, .bg-art { transition: none; }
+    .movie-card, .pay-option, .btn, .tier, .bg-slide, .bg-art, .poster-a4, .pick { transition: none; }
     .bg-art { transform: none !important; }
     .hero-copy > *, .hero-bar { animation: none; }
     .live-dot { animation: none; }
@@ -1427,7 +1612,6 @@
 </head>
 <body>
 
-<!-- ============ FULL-PAGE BACKGROUND SLIDESHOW ============ -->
 <div class="bg-stage" id="bgStage" aria-hidden="true"></div>
 <div class="bg-scrim" aria-hidden="true"></div>
 
@@ -1447,23 +1631,23 @@
 
 <main>
 
-  <!-- ============ INTRO / HERO ============ -->
   <section class="hero" id="intro">
     <div class="hero-copy">
       <div class="eyebrow">Two Days Only · Dec 10 &amp; 11</div>
       <h1>Movie Booth <em>Selections</em></h1>
       <p>
-        The Multimedia Club rolls out the red carpet for two days of films on the big screen.
-        Grab a seat for <b>₱30</b>, or make it a night with snacks and water for <b>₱40</b>.
-        Every screening is capped at <b>30 tickets</b> — book early, bring your friends, and
-        pay online or at the booth.
+        Two days of films on the big screen. Grab a seat for <b>₱30</b>, or make it a night
+        with snacks and water for <b>₱40</b>. Every screening is capped at <b>30 tickets</b> —
+        book early, bring your friends, and pay online or at the booth.
+        <br><br>
+        <b>Dec 10 runs double features:</b> each A4 poster holds two films — tap it to choose yours.
       </p>
       <div class="hero-actions">
         <a class="btn primary hero-btn" href="#day-dec10">Browse Dec 10 →</a>
         <a class="btn ghost hero-btn" href="#day-dec11">Browse Dec 11 →</a>
       </div>
       <ul class="hero-stats">
-        <li class="hstat"><b>8</b><span>Films</span></li>
+        <li class="hstat"><b id="statFilms">10</b><span>Films</span></li>
         <li class="hstat"><b>2</b><span>Days</span></li>
         <li class="hstat"><b>30</b><span>Seats / film</span></li>
         <li class="hstat"><b>₱30–₱40</b><span>Per ticket</span></li>
@@ -1479,18 +1663,19 @@
     </div>
   </section>
 
-  <!-- ============ DAY SECTIONS ============ -->
   <div class="page-body">
     <div class="page-inner">
 
+      <!-- ============ DAY 1: A4 DOUBLE-FEATURE POSTERS ============ -->
       <section class="day-section" id="day-dec10" data-day="dec10">
         <div class="day-head">
           <h2>December 10 <span class="day-pill">Day 1</span></h2>
           <div class="day-meta" id="meta-dec10"></div>
         </div>
-        <div class="movie-grid" id="grid-dec10"></div>
+        <div class="movie-grid poster-grid" id="grid-dec10"></div>
       </section>
 
+      <!-- ============ DAY 2: SINGLE MOVIE CARDS ============ -->
       <section class="day-section" id="day-dec11" data-day="dec11">
         <div class="day-head">
           <h2>December 11 <span class="day-pill">Day 2</span></h2>
@@ -1508,7 +1693,18 @@
   <div class="modal" role="dialog" aria-modal="true" aria-label="Book tickets">
     <button class="close" id="closeBtn" aria-label="Close">✕</button>
 
-    <!-- STEP 1 -->
+    <!-- STEP 0: pick a movie from the poster -->
+    <section class="step" data-step="0">
+      <div class="pick-head">
+        <div class="m-day" id="pickDay">December 10</div>
+        <h2 class="step-title">Choose your movie</h2>
+        <p class="step-sub" id="pickSub">This poster has two films — pick the one you want.</p>
+      </div>
+      <div class="pick-list" id="pickList"></div>
+      <button class="btn ghost" id="pickCancel">← Back to posters</button>
+    </section>
+
+    <!-- STEP 1: details -->
     <section class="step is-active" data-step="1">
       <div class="m-summary">
         <div class="m-poster" id="sumPoster">🎬</div>
@@ -1556,9 +1752,10 @@
       </div>
 
       <button class="btn primary" id="toPayment">Continue to payment</button>
+      <button class="btn ghost" id="changeMovie" hidden>← Choose a different movie</button>
     </section>
 
-    <!-- STEP 2 -->
+    <!-- STEP 2: payment method -->
     <section class="step" data-step="2">
       <h2 class="step-title">How would you like to pay?</h2>
       <p class="step-sub">Total due: <b id="payTotal">₱30</b></p>
@@ -1584,7 +1781,7 @@
       <button class="btn ghost" id="backTo1">← Back</button>
     </section>
 
-    <!-- STEP 3: ONLINE -->
+    <!-- STEP 3: online confirmation -->
     <section class="step" data-step="3">
       <div class="processing" id="processing">
         <div class="spinner"></div>
@@ -1694,16 +1891,36 @@
 
   const SHOWTIMES = ['11:00 AM', '1:30 PM', '4:00 PM', '7:00 PM'];
 
+  /* ---------------------------------------------------------
+     DAY 1 — three A4 posters, each holding TWO films
+     --------------------------------------------------------- */
   const DAYS = [
     {
       key: 'dec10',
       label: 'December 10',
       date: new Date(YEAR, 11, 10),
-      movies: [
-        { id: '1201', title: 'Neon Horizon',        genre: 'Sci-Fi · Thriller',   rating: 'PG-13', runtime: '2h 12m', hue: 265, emoji: '🌌' },
-        { id: '1202', title: 'The Last Lighthouse', genre: 'Drama',               rating: 'PG',    runtime: '1h 48m', hue: 195, emoji: '🌊' },
-        { id: '1203', title: 'Midnight Circuit',    genre: 'Action · Racing',     rating: 'R',     runtime: '2h 04m', hue: 12,  emoji: '🏁' },
-        { id: '1204', title: 'Paper Moons',         genre: 'Romance',             rating: 'PG-13', runtime: '1h 56m', hue: 330, emoji: '🌙' }
+      posters: [
+        {
+          id: 'p1',
+          movies: [
+            { id: '1101', title: 'Your Name',      genre: 'Anime · Fantasy · Romance', rating: 'PG', runtime: '1h 46m', hue: 220, emoji: '🌠' },
+            { id: '1102', title: 'The Iron Giant', genre: 'Animation · Sci-Fi',        rating: 'PG', runtime: '1h 26m', hue: 30,  emoji: '🤖' }
+          ]
+        },
+        {
+          id: 'p2',
+          movies: [
+            { id: '1103', title: 'Spirited Away',  genre: 'Anime · Fantasy',     rating: 'PG', runtime: '2h 05m', hue: 350, emoji: '🐉' },
+            { id: '1104', title: 'The Wild Robot', genre: 'Animation · Adventure', rating: 'PG', runtime: '1h 42m', hue: 150, emoji: '🦆' }
+          ]
+        },
+        {
+          id: 'p3',
+          movies: [
+            { id: '1105', title: 'A Silent Voice', genre: 'Anime · Drama',       rating: 'PG-13', runtime: '2h 10m', hue: 265, emoji: '🕊️' },
+            { id: '1106', title: 'Wolfwalkers',    genre: 'Animation · Fantasy', rating: 'PG',    runtime: '1h 43m', hue: 90,  emoji: '🐺' }
+          ]
+        }
       ]
     },
     {
@@ -1719,6 +1936,9 @@
     }
   ];
 
+  const dayMovies = (day) =>
+    day.posters ? day.posters.flatMap((p) => p.movies) : day.movies;
+
   /* =========================================================
      STATE
      ========================================================= */
@@ -1728,6 +1948,8 @@
   const state = {
     day: null,
     movie: null,
+    poster: null,
+    fromPoster: false,
     time: null,
     tier: 'standard',
     qty: 1,
@@ -1799,56 +2021,125 @@
      DAY GRIDS
      ========================================================= */
 
+  function renderMovieCard(day, m) {
+    const left = remaining(day.key, m.id);
+    const soldOut = left <= 0;
+    const low = !soldOut && left <= 5;
+
+    return `
+      <button class="movie-card${soldOut ? ' sold-out' : ''}"
+              type="button"
+              data-day="${day.key}"
+              data-id="${m.id}"
+              style="--hue:${m.hue}"
+              ${soldOut ? 'disabled aria-disabled="true"' : ''}>
+        <div class="poster">
+          <span class="badge">${m.rating}</span>
+          ${soldOut ? '<span class="soldout-badge">SOLD OUT</span>' : ''}
+          <span class="poster-emoji">${m.emoji}</span>
+        </div>
+        <div class="card-info">
+          <h3>${m.title}</h3>
+          <p class="genre">${m.genre} · ${m.runtime}</p>
+          <div class="card-foot">
+            <span class="seats${low ? ' low' : ''}">${soldOut ? '0 left' : left + ' left'}</span>
+            <span class="cta">${soldOut ? 'Unavailable' : 'Get tickets →'}</span>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
+  function renderPosterCard(day, poster) {
+    const panes = poster.movies.map((m) => {
+      const left = remaining(day.key, m.id);
+      const out = left <= 0;
+      const low = !out && left <= 5;
+
+      return `
+        <div class="a4-pane${out ? ' is-out' : ''}" style="--hue:${m.hue}">
+          <div class="a4-pane-info">
+            <h4>${m.title}</h4>
+            <p>${m.genre}</p>
+            <span class="a4-left${out ? ' out' : (low ? ' low' : '')}">
+              ${out ? 'Sold out' : left + ' seats left'}
+            </span>
+          </div>
+          <span class="a4-rating">${m.rating}</span>
+          <span class="a4-emoji">${m.emoji}</span>
+        </div>
+      `;
+    }).join('');
+
+    const allOut = poster.movies.every((m) => remaining(day.key, m.id) <= 0);
+    const label = poster.movies.map((m) => m.title).join(' and ');
+
+    return `
+      <button class="poster-a4${allOut ? ' sold-out' : ''}"
+              type="button"
+              data-day="${day.key}"
+              data-poster="${poster.id}"
+              ${allOut ? 'disabled aria-disabled="true"' : ''}
+              aria-label="Double feature poster: ${label}. Tap to choose a movie.">
+        <div class="a4-head">
+          <span class="a4-club">The Multimedia Club</span>
+          <span class="a4-date">${day.label}</span>
+        </div>
+        <div class="a4-films">${panes}</div>
+        <div class="a4-foot">
+          <span>${allOut ? 'Both films sold out' : 'Tap to choose a movie'}</span>
+          ${allOut ? '' : '<span class="a4-arrow">→</span>'}
+        </div>
+      </button>
+    `;
+  }
+
   function renderDay(day) {
     const grid = $('grid-' + day.key);
     const meta = $('meta-' + day.key);
+    const movies = dayMovies(day);
 
-    const totalLeft = day.movies.reduce(
-      (sum, m) => sum + remaining(day.key, m.id), 0
-    );
-    meta.innerHTML = `${fmtWeekday(day.date)} · <b>${day.movies.length} films</b> · <b>${totalLeft}</b> of ${day.movies.length * MAX_PER_MOVIE} seats left`;
+    const totalLeft = movies.reduce((s, m) => s + remaining(day.key, m.id), 0);
+    const filmsTxt = day.posters
+      ? `${day.posters.length} posters · ${movies.length} films`
+      : `${movies.length} films`;
 
-    grid.innerHTML = day.movies.map((m) => {
-      const left = remaining(day.key, m.id);
-      const soldOut = left <= 0;
-      const low = !soldOut && left <= 5;
+    meta.innerHTML = `${fmtWeekday(day.date)} · <b>${filmsTxt}</b> · <b>${totalLeft}</b> of ${movies.length * MAX_PER_MOVIE} seats left`;
 
-      return `
-        <button class="movie-card${soldOut ? ' sold-out' : ''}"
-                type="button"
-                data-day="${day.key}"
-                data-id="${m.id}"
-                style="--hue:${m.hue}"
-                ${soldOut ? 'disabled aria-disabled="true"' : ''}>
-          <div class="poster">
-            <span class="badge">${m.rating}</span>
-            ${soldOut ? '<span class="soldout-badge">SOLD OUT</span>' : ''}
-            <span class="poster-emoji">${m.emoji}</span>
-          </div>
-          <div class="card-info">
-            <h3>${m.title}</h3>
-            <p class="genre">${m.genre} · ${m.runtime}</p>
-            <div class="card-foot">
-              <span class="seats${low ? ' low' : ''}">${soldOut ? '0 left' : left + ' left'}</span>
-              <span class="cta">${soldOut ? 'Unavailable' : 'Get tickets →'}</span>
-            </div>
-          </div>
-        </button>
-      `;
-    }).join('');
+    if (day.posters) {
+      grid.classList.add('poster-grid');
+      grid.innerHTML = day.posters.map((p) => renderPosterCard(day, p)).join('');
+    } else {
+      grid.classList.remove('poster-grid');
+      grid.innerHTML = movies.map((m) => renderMovieCard(day, m)).join('');
+    }
   }
 
   function renderAllDays() {
     DAYS.forEach(renderDay);
   }
 
-  document.addEventListener('click', (e) => {
-    const card = e.target.closest('.movie-card');
-    if (!card || card.disabled) return;
+  /* =========================================================
+     CARD CLICKS
+     ========================================================= */
 
-    const day = DAYS.find((d) => d.key === card.dataset.day);
-    const movie = day && day.movies.find((m) => m.id === card.dataset.id);
-    if (day && movie) openBooking(day, movie);
+  document.addEventListener('click', (e) => {
+    // Day 1 — A4 double-feature poster → choose a film
+    const posterBtn = e.target.closest('.poster-a4');
+    if (posterBtn && !posterBtn.disabled) {
+      const day = DAYS.find((d) => d.key === posterBtn.dataset.day);
+      const poster = day && day.posters.find((p) => p.id === posterBtn.dataset.poster);
+      if (day && poster) openPosterPick(day, poster);
+      return;
+    }
+
+    // Day 2 — single movie card → straight to details
+    const card = e.target.closest('.movie-card');
+    if (card && !card.disabled) {
+      const day = DAYS.find((d) => d.key === card.dataset.day);
+      const movie = day && dayMovies(day).find((m) => m.id === card.dataset.id);
+      if (day && movie) openBooking(day, movie);
+    }
   });
 
   /* =========================================================
@@ -1874,7 +2165,7 @@
 
   function buildBackground() {
     bgItems = [];
-    DAYS.forEach((day) => day.movies.forEach((movie) => bgItems.push({ day, movie })));
+    DAYS.forEach((day) => dayMovies(day).forEach((movie) => bgItems.push({ day, movie })));
 
     bgStage.innerHTML = bgItems.map(({ movie }, i) => `
       <div class="bg-slide${i === 0 ? ' on' : ''}">
@@ -1957,7 +2248,65 @@
     });
   }
 
+  /* --- STEP 0: pick which film on the A4 poster --- */
+
+  function openPosterPick(day, poster) {
+    state.day = day;
+    state.poster = poster;
+    state.movie = null;
+    state.fromPoster = true;
+
+    $('pickDay').textContent = day.label;
+    $('pickSub').textContent =
+      poster.movies.map((m) => m.title).join('  +  ') + ' — pick the one you want.';
+
+    $('pickList').innerHTML = poster.movies.map((m) => {
+      const left = remaining(day.key, m.id);
+      const out = left <= 0;
+
+      return `
+        <button class="pick" type="button" data-id="${m.id}" ${out ? 'disabled' : ''}>
+          <div class="pick-thumb"
+               style="background:linear-gradient(160deg, hsl(${m.hue} 62% 40%), hsl(${m.hue} 45% 12%))">
+            ${m.emoji}
+          </div>
+          <div class="pick-text">
+            <b>${m.title}</b>
+            <small>${m.genre} · ${m.runtime} · ${m.rating}</small>
+            <small class="pick-seats${out ? ' out' : ''}">${out ? 'Sold out' : left + ' seats left'}</small>
+          </div>
+          <span class="pay-arrow">${out ? '' : '→'}</span>
+        </button>
+      `;
+    }).join('');
+
+    $('processing').hidden = false;
+    $('onlineSuccess').hidden = true;
+
+    setStep(0);
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('closeBtn').focus({ preventScroll: true });
+  }
+
+  $('pickList').addEventListener('click', (e) => {
+    const btn = e.target.closest('.pick');
+    if (!btn || btn.disabled) return;
+    const movie = state.poster && state.poster.movies.find((m) => m.id === btn.dataset.id);
+    if (movie) selectMovie(state.day, movie);
+  });
+
+  $('pickCancel').addEventListener('click', closeBooking);
+
+  /* --- STEP 1: details --- */
+
   function openBooking(day, movie) {
+    state.fromPoster = false;
+    state.poster = null;
+    selectMovie(day, movie);
+  }
+
+  function selectMovie(day, movie) {
     const left = remaining(day.key, movie.id);
     if (left <= 0) return;
 
@@ -1979,6 +2328,8 @@
     $('sumTitle').textContent = movie.title;
     $('sumMeta').textContent = `${movie.genre} · ${movie.runtime} · ${movie.rating}`;
 
+    $('changeMovie').hidden = !state.fromPoster;
+
     renderTiers();
     renderTimeChips();
     renderQty();
@@ -1990,7 +2341,6 @@
     setStep(1);
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
-    $('closeBtn').focus({ preventScroll: true });
   }
 
   function closeBooking() {
@@ -2058,6 +2408,10 @@
   $('backTo1').addEventListener('click', () => setStep(1));
   $('closeBtn').addEventListener('click', closeBooking);
 
+  $('changeMovie').addEventListener('click', () => {
+    if (state.poster) openPosterPick(state.day, state.poster);
+  });
+
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeBooking();
   });
@@ -2066,7 +2420,7 @@
     if (e.key === 'Escape' && !overlay.hidden) closeBooking();
   });
 
-  /* ---------- payment ---------- */
+  /* --- STEP 2: payment --- */
 
   document.querySelectorAll('.pay-option').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -2151,10 +2505,6 @@
     rrSub(c, x, y, w, h, r);
   }
 
-  /**
-   * Draws the ticket QR, revealed top-down.
-   * @param {number} reveal 0 → blank, 1 → fully printed
-   */
   function renderQR(reveal) {
     const S = canvas.width;
     ctx.clearRect(0, 0, S, S);
@@ -2377,7 +2727,6 @@
       return;
     }
 
-    // Fill the ticket
     $('tTitle').textContent  = m.title;
     $('tMovie').textContent  = '#' + m.id;
     $('tDate').textContent   = fmtLong(state.day.date);
@@ -2390,13 +2739,11 @@
     stageHint.innerHTML =
       `Pay <b>${peso(total)}</b> at the booth and show the QR — and <b>screenshot this ticket</b> in case you close the page.`;
 
-    // Reset paper
     ticket.style.transform = 'translateY(100%)';
     renderQR(0);
 
     reserveTickets();
 
-    // Printer kicks in
     printer.classList.add('printing');
     screenEl.textContent = 'PRINTING';
     screenEl.classList.add('busy');
@@ -2410,14 +2757,13 @@
 
     await tween(DURATION, (t) => {
       const eased = Math.pow(t, 0.92);
-      const p = Math.round(eased * STEPS) / STEPS;   // quantised = stepper feel
+      const p = Math.round(eased * STEPS) / STEPS;
 
       state.paperOut = p;
       ticket.style.transform = `translateY(${(1 - p) * 100}%)`;
       renderQR(clamp((p - 0.26) / 0.52, 0, 1));
     });
 
-    // Settle
     renderQR(1);
     ticket.style.transform = 'translateY(0)';
 
@@ -2436,6 +2782,9 @@
   /* =========================================================
      INIT
      ========================================================= */
+
+  const totalFilms = DAYS.reduce((n, d) => n + dayMovies(d).length, 0);
+  $('statFilms').textContent = totalFilms;
 
   renderAllDays();
   buildBackground();
